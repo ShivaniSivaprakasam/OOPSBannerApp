@@ -1,12 +1,11 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class OOPSBannerApp {
 
     static String[] getOPattern() {
         return new String[]{
                 " *** ",
+                "*   *",
                 "*   *",
                 "*   *",
                 "*   *",
@@ -19,6 +18,7 @@ public class OOPSBannerApp {
         return new String[]{
                 "**** ",
                 "*   *",
+                "*   *",
                 "**** ",
                 "*    ",
                 "*    ",
@@ -30,6 +30,7 @@ public class OOPSBannerApp {
         return new String[]{
                 " ****",
                 "*    ",
+                "*    ",
                 " *** ",
                 "    *",
                 "    *",
@@ -37,44 +38,26 @@ public class OOPSBannerApp {
         };
     }
 
-    public static void main(String[] args) {
+    static Map<Character, String[]> createCharacterPatterns() {
+        Map<Character, String[]> map = new HashMap<>();
+        map.put('O', getOPattern());
+        map.put('P', getPPattern());
+        map.put('S', getSPattern());
+        return map;
+    }
 
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter banner text: ");
-        String text = sc.nextLine().toUpperCase();
-
-        List<String[]> patterns = new ArrayList<>();
-
-        for (char ch : text.toCharArray()) {
-            if (ch == 'O') patterns.add(getOPattern());
-            else if (ch == 'P') patterns.add(getPPattern());
-            else if (ch == 'S') patterns.add(getSPattern());
-        }
-
-        int rows = 6;
-        int width = 0;
-        for (String[] p : patterns) {
-            width += p[0].length() + 2;
-        }
-
-        String border = "";
-        for (int i = 0; i < width; i++) border += "*";
-
-        List<String> banner = new ArrayList<>();
-        banner.add(border);
-
-        for (int r = 0; r < rows; r++) {
-            String line = "";
-            for (String[] p : patterns) {
-                line += p[r] + "  ";
+    static void displayBanner(String message, Map<Character, String[]> patterns) {
+        for (int row = 0; row < 7; row++) {
+            StringBuilder line = new StringBuilder();
+            for (char c : message.toCharArray()) {
+                line.append(patterns.get(c)[row]).append("  ");
             }
-            banner.add(line);
-        }
-
-        banner.add(border);
-
-        for (String line : banner) {
             System.out.println(line);
         }
+    }
+
+    public static void main(String[] args) {
+        Map<Character, String[]> patterns = createCharacterPatterns();
+        displayBanner("OOPS", patterns);
     }
 }
