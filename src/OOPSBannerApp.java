@@ -1,15 +1,20 @@
 public class OOPSBannerApp {
     public static void main(String[] args) {
 
-        String banner =
-                " ******   ******  **********  **********\n" +
-                        "**    ** **    ** **        ** **        \n" +
-                        "**    ** **    ** **********  **********\n" +
-                        "**    ** **    ** **                    **\n" +
-                        "**    ** **    ** **                    **\n" +
-                        " ******   ******  **          **********";
+        String[] bannerLines = {
+                " *********************** ",
+                " *  ***   ***   ****   ****  *",
+                " * *   * *   * *   *  *      *",
+                " * *   * *   * ****    ***   *",
+                " * *   * *   * *           *  *",
+                " * *   * *   * *           *  *",
+                " *  ***   ***   *       ****  *",
+                " *********************** "
+        };
 
-        System.out.println(banner);
+        for (String line : bannerLines) {
+            System.out.println(line);
+        }
     }
 }
 
