@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class OOPSBannerApp {
@@ -41,36 +43,38 @@ public class OOPSBannerApp {
         System.out.print("Enter banner text: ");
         String text = sc.nextLine().toUpperCase();
 
-        String[][] patterns = new String[text.length()][];
+        List<String[]> patterns = new ArrayList<>();
 
-        for (int i = 0; i < text.length(); i++) {
-            char ch = text.charAt(i);
-
-            if (ch == 'O') patterns[i] = getOPattern();
-            else if (ch == 'P') patterns[i] = getPPattern();
-            else if (ch == 'S') patterns[i] = getSPattern();
-            else patterns[i] = new String[]{" ", " ", " ", " ", " ", " "};
+        for (char ch : text.toCharArray()) {
+            if (ch == 'O') patterns.add(getOPattern());
+            else if (ch == 'P') patterns.add(getPPattern());
+            else if (ch == 'S') patterns.add(getSPattern());
         }
 
         int rows = 6;
         int width = 0;
-
-        for (String[] p : patterns)
+        for (String[] p : patterns) {
             width += p[0].length() + 2;
-
-        // Print top border
-        for (int i = 0; i < width; i++) System.out.print("*");
-        System.out.println();
-
-        // Print banner
-        for (int r = 0; r < rows; r++) {
-            for (String[] p : patterns) {
-                System.out.print(p[r] + "  ");
-            }
-            System.out.println();
         }
 
-        // Print bottom border
-        for (int i = 0; i < width; i++) System.out.print("*");
+        String border = "";
+        for (int i = 0; i < width; i++) border += "*";
+
+        List<String> banner = new ArrayList<>();
+        banner.add(border);
+
+        for (int r = 0; r < rows; r++) {
+            String line = "";
+            for (String[] p : patterns) {
+                line += p[r] + "  ";
+            }
+            banner.add(line);
+        }
+
+        banner.add(border);
+
+        for (String line : banner) {
+            System.out.println(line);
+        }
     }
 }
